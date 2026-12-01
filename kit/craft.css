@@ -1,0 +1,78 @@
+/* SPDX-License-Identifier: GPL-3.0-only
+ * Copyright (C) 2026 Kevin Sint */
+[hidden] { display: none !important; }
+/* Layout: one column, one left edge. The instrument first: the two pictures, the knobs. The text comes after it. */
+:root {
+  --bg: #eef0f2; --fg: #15191d; --muted: #4d5862; --line: #c3cad1; --surface: #ffffff; --accent: #8a5200;
+  --dev: #1b1d20; --dev-edge: #737b84; --dev-text: #dfe3e7; --dev-muted: #a9b1b9; --lit: #ffa400; --layer: #5adee6;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --s1: 0.5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2.5rem;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111417; --fg: #e8eaec; --muted: #a3adb6; --line: #333b43; --surface: #1a1e22; --accent: #ffb74a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111417; --fg: #e8eaec; --muted: #a3adb6; --line: #333b43; --surface: #1a1e22; --accent: #ffb74a; color-scheme: dark }
+
+body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.55 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: var(--s2) var(--s4); }
+.page { max-width: 74rem; margin: 0 auto; display: grid; gap: var(--s4); }
+.page > * { min-width: 0; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 1.5rem; } h2 { font-size: 1.5rem; } h3 { font-size: 1.125rem; }
+p { margin: 0; max-width: 68ch; }
+ul { margin: 0; padding-left: 1.25rem; max-width: 68ch; display: grid; gap: var(--s1); }
+section { display: grid; gap: var(--s2); }
+:focus-visible { outline: 3px solid var(--layer); outline-offset: 2px; }
+.page :focus-visible, .foot :focus-visible { outline-color: var(--accent); }
+.device :focus-visible { outline-color: var(--layer); }
+
+/* the footer: the author and the way back to his site. It is at the end of the page and scrolls with it */
+.foot { max-width: 74rem; margin: var(--s4) auto 0; padding-top: var(--s2); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0 var(--s3); align-items: center; justify-content: space-between; }
+.foot a { color: var(--accent); font-weight: 600; display: inline-block; padding-block: 10px; }
+
+.instrument { gap: var(--s1); }
+.top { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); align-items: baseline; justify-content: space-between; }
+.version { font: 600 1rem var(--mono); background: var(--fg); color: var(--bg); padding: 2px 12px; border-radius: 6px; }
+
+.device { background: var(--dev); color: var(--dev-text); border-radius: 12px; padding: var(--s2); display: grid; gap: var(--s2); }
+.device > * { min-width: 0; }
+.row { display: flex; flex-wrap: wrap; gap: var(--s1); align-items: center; }
+.btn { font: 600 1rem var(--sans); min-height: 44px; padding: 0 var(--s2); border-radius: 6px; border: 2px solid var(--dev-text);
+  background: transparent; color: var(--dev-text); cursor: pointer; }
+.btn.main { background: var(--lit); border-color: var(--lit); color: #15191d; }
+.btn:disabled { border-style: dashed; border-color: var(--dev-edge); color: var(--dev-muted); background: transparent; cursor: default; }
+.device .hint { color: var(--dev-muted); }
+.problem { color: #ffb4a8; font-weight: 600; }
+
+/* the two pictures scroll with the page, as all the rest: the wave, wider, and the voice's own picture in the same height; a voice with no second picture has the wave alone */
+.pictures { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--s2); padding-block: 4px; }
+.pictures.single { grid-template-columns: minmax(0, 1fr); }
+.pictures > div { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.scope { position: relative; height: clamp(10rem, 24vh, 24rem); border: 2px solid var(--dev-edge); border-radius: 4px; background: #000; }
+.scope canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.readout { font-family: var(--mono); color: var(--dev-muted); min-height: 1.55rem; max-width: none; }
+
+/* the knobs, each group under its name. A knob is a rotary dial (drag it up or down) and the slider under it, which does the same with a click, the keyboard or a drag */
+.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--s2) var(--s3); align-items: start; }
+.group { display: grid; gap: var(--s1); align-content: start; border-top: 2px solid var(--dev-edge); padding-top: var(--s1); }
+.group h2 { font-size: 1.125rem; }
+.group.wide { grid-column: 1 / -1; }
+.group.wide .knobs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--s1) var(--s3); }
+.knobs { display: grid; grid-template-columns: 1fr; gap: var(--s1); }
+.knob { display: grid; gap: 0; font-family: var(--mono); min-width: 0; align-content: start; }
+.knob .head { display: grid; grid-template-columns: auto 1fr; gap: 0 var(--s1); align-items: center; }
+.knob .labels { display: flex; flex-wrap: wrap; gap: 0 var(--s1); }
+.knob .name, .knob output { color: var(--lit); font-weight: 600; }
+.knob input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--lit); margin: 0; }
+.dial { position: relative; box-sizing: border-box; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--layer); background: #000; cursor: ns-resize; touch-action: none; }
+.dial::after { content: ""; position: absolute; left: 50%; top: 3px; width: 4px; height: 15px; margin-left: -2px; border-radius: 2px; background: var(--layer); transform-origin: 50% 17px; transform: rotate(var(--turn, -135deg)); }
+
+/* the lab: the BETA mark, the way back, the front's list of voices */
+.marks { display: flex; gap: var(--s1); align-items: baseline; margin: 0; }
+.beta { font: 600 1rem var(--mono); border: 2px solid var(--accent); color: var(--accent); padding: 0 10px; border-radius: 6px; }
+.back, .voices a { color: var(--accent); font-weight: 600; }
+.back { display: inline-block; padding-block: 10px; }
+.voices { list-style: none; padding: 0; max-width: 68ch; gap: var(--s2); }
+.voices a { font: 600 1.125rem var(--mono); }
+.voices li { display: grid; gap: 2px; border-top: 1px solid var(--line); padding-top: var(--s1); }

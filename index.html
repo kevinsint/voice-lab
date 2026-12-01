@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Lab</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Beta test voices for BOURDON, the firmware of the FM-1, to play in the browser.">
+<link rel="stylesheet" href="kit/craft.css">
+</head>
+<body>
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Kevin Sint -->
+<main class="page" id="lab"><noscript><p class="problem">The Voice Lab needs JavaScript.</p></noscript></main>
+<footer class="foot">
+  <p>Made by Kevin Sint</p>
+  <a href="https://kevinsint.live/">Back to kevinsint.live</a>
+</footer>
+<script src="kit/lib.js"></script>
+<script src="kit/craft.js"></script>
+<script>
+craft.lab([
+  { key: 'swarm', name: 'SWARM', line: 'Eight oscillators that pull on each other.' },
+  { key: 'throat', name: 'THROAT', line: 'A voice in a tube with a tongue and lips.' },
+  { key: 'rungler', name: 'RUNGLER', line: 'Two oscillators and a shift register that drive each other.' },
+  { key: 'metal', name: 'METAL', line: 'The ringing modes of a bar or a bell, hit by dust.' },
+  { key: 'formula', name: 'FORMULA', line: 'One formula of whole numbers makes all the sound.' }
+]);
+</script>
+</body>
+</html>
