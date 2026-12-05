@@ -54,6 +54,6 @@ craft.voice({
       ['DUST', 'How many grains hit the metal each second, from half a hit to 2000. They come at random times.'],
       ['HIT', 'How hard a grain is. Soft moves the low modes only. Hard moves all of them.']
     ],
-    fm1: 'METAL is not on the FM-1 yet. This page is where it is tried first.'
+    fm1: 'METAL has been part of BOURDON since V0.40. This page is where it was tried first.'
   }
 });

@@ -44,7 +44,7 @@ craft.voice({
       ['B', 'The second number inside the formula, from 0 to 15.'],
       ['LOOP', 'Where t goes back to 0, from 256 steps to about 4 million steps. At the top it never goes back.']
     ],
-    fm1: 'FORMULA is not on the FM-1 yet. This page is where it is tried first.'
+    fm1: 'FORMULA has been part of BOURDON since V0.40, as FORM. This page is where it was tried first.'
   }
 });
 })();

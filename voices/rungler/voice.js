@@ -67,7 +67,7 @@ craft.voice({
       ['LOOP', 'The chance that the register takes its last bit back, in place of A’s state. At 0 % it never repeats. At 100 % it repeats every 8 steps.'],
       ['XOR', 'What you hear, from A’s triangle at 0 % to the exclusive-or of the two squares at 100 %. That end is raw and hard.']
     ],
-    fm1: 'RUNGLER is not on the FM-1 yet. This page is where it is tried first.'
+    fm1: 'RUNGLER has been part of BOURDON since V0.40, as RUNG. This page is where it was tried first.'
   }
 });
 }());
