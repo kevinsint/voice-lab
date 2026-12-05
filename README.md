@@ -2,7 +2,7 @@
      Copyright (C) 2026 Kevin Sint -->
 # Voice Lab
 
-One page that hosts the test voices for BOURDON, the firmware of the FM-1. The voices are beta: one can change or go at any time, and none is on the FM-1 yet. The front lists the voices; `#swarm`, `#throat` and so on open one. All of them share one skin, one layout and one page library.
+One page that hosts the test voices for BOURDON, the firmware of the FM-1. The voices are beta: one can change or go at any time. RUNGLER, METAL and FORMULA have been part of BOURDON since V0.40. The front lists the voices; `#swarm`, `#throat` and so on open one. All of them share one skin, one layout and one page library.
 
 ## Folders
 

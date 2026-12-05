@@ -72,7 +72,7 @@ var craft = (function () {
     var page = el('section'), list = el('ul', 'voices');
     add(page, add(el('div', 'top'), el('h1', '', 'Voice Lab'), add(el('p', 'marks'), el('span', 'beta', 'BETA'))),
       el('p', '', 'These are test voices for BOURDON, the firmware of the FM-1. Each one is a page that you play in the browser.'),
-      el('p', '', 'They are beta. A voice can change or go at any time, and none is on the FM-1 yet.'), list);
+      el('p', '', 'They are beta. A voice can change or go at any time. RUNGLER, METAL and FORMULA have been part of BOURDON since V0.40.'), list);
     voices.forEach(function (v) {
       var link = el('a', '', v.name);
       link.href = '#' + v.key;
